@@ -9,6 +9,19 @@ namespace Űrjáték
 {
     internal class Program
     {
+        static string[,] Space = new string[5, 5];
+        static void SpaceVisual()
+        {
+            Console.Clear();
+            for (int i = 0; i < Space.Length;i++)
+            {
+                for (int j = 0; j < Space.Length;j++)
+                {
+                    Console.Write("[ ]");
+                }
+                Console.WriteLine();
+            }
+        }
         static void Main(string[] args)
         {
             Stopwatch ora = Stopwatch.StartNew();
@@ -16,12 +29,7 @@ namespace Űrjáték
 
             long utolsoGyorsEsemeny = 0;
 
-            long utolsoLassuEsemeny = 0;
-
-
-            const int gyorsKozMs = 250;
-
-            const int lassuKozMs = 1000;
+            const int gyorsKozMs = 300;
 
 
             while (ora.ElapsedMilliseconds < 3000)
@@ -34,21 +42,9 @@ namespace Űrjáték
                 if (most - utolsoGyorsEsemeny >= gyorsKozMs)
 
                 {
-
-                    Console.Write(".");
+                    SpaceVisual();
 
                     utolsoGyorsEsemeny = most;
-
-                }
-
-
-                if (most - utolsoLassuEsemeny >= lassuKozMs)
-
-                {
-
-                    Console.Write(" [1 mp] ");
-
-                    utolsoLassuEsemeny = most;
 
                 }
             }
